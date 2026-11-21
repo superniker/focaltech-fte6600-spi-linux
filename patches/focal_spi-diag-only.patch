@@ -1,0 +1,56 @@
+--- alt/focal_spi.c	2026-11-08 11:54:18.687510291 +0800
++++ /usr/src/focaltech-spi-dkms-1.0.3-alt1/focal_spi.c	2026-11-21 23:45:31.995968735 +0800
+@@ -186,8 +186,9 @@
+ if (ret)
+ 	dev_err(&spi->dev, "spi_setup failed: %d\n", ret);
+ else
+-	dev_dbg(&spi->dev, "SPI set: mode=%u bpw=%u hz=%u\n",
+-		spi->mode, spi->bits_per_word, spi->max_speed_hz);
++	dev_info(&spi->dev, "SPI set: mode=%u bpw=%u hz=%u cs=%u irq=%d\n",
++		spi->mode, spi->bits_per_word, spi->max_speed_hz,
++		spi_get_chipselect(spi, 0), spi->irq);
+ return ret;
+ }
+ 
+@@ -228,11 +229,40 @@
+ }
+ if (!data->gpiod_rst) {
+ 	dev_dbg(dev, "No reset/power GPIO provided\n");
++}
++
++/* --- diagnostics: what does ACPI actually expose? --- */
++{
++	int n = gpiod_count(dev, NULL);
++	struct gpio_desc *d;
++	dev_info(dev, "ACPI gpiod_count=%d\n", n);
++	if (n > 0) {
++		d = gpiod_get_index(dev, NULL, 0, GPIOD_ASIS);
++		if (IS_ERR(d))
++			dev_info(dev, "  gpio[0] err=%ld\n", (long)PTR_ERR(d));
++		else {
++			dev_info(dev, "  gpio[0] line=%d\n", desc_to_gpio(d));
++			gpiod_put(d);
++		}
++	}
++	if (n > 1) {
++		d = gpiod_get_index(dev, NULL, 1, GPIOD_ASIS);
++		if (IS_ERR(d))
++			dev_info(dev, "  gpio[1] err=%ld\n", (long)PTR_ERR(d));
++		else {
++			dev_info(dev, "  gpio[1] line=%d\n", desc_to_gpio(d));
++			gpiod_put(d);
++		}
++	}
++}
++/* --- end diagnostics --- */
++
++if (!data->gpiod_rst) {
+ 	return 0;
+ }
+ /* Ensure the line is inactive at request time */
+ gpiod_set_value_cansleep(data->gpiod_rst, 0);
+-dev_dbg(dev, "Using %s GPIO for reset/power (default inactive)\n", which);
++dev_info(dev, "Using %s GPIO for reset/power (default inactive)\n", which);
+ return 0;
+ }
+ 
