@@ -1,0 +1,14 @@
+Kernel code in this repository (patches/, any .c/.h) is licensed under the
+GNU General Public License version 2 (GPL-2.0), because it is derived from
+FocalTech's GPL-2.0 SPI fingerprint driver:
+
+    Copyright (c) 2024 Focaltech Systems (ShenZhen) Co., Ltd.
+    alt/ variant by @ctfdavis, packaging by @vobademi (FTEXX00-Ubuntu)
+
+The full GPL-2.0 text is available at <https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt>.
+
+Documentation and scripts (README.md, scripts/) are released under CC0-1.0
+<https://creativecommons.org/publicdomain/zero/1.0/>.
+
+No proprietary binary, decompiled vendor code, or vendor datasheet material is
+included in this repository.
