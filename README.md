@@ -15,6 +15,9 @@ hopeless") is **wrong**.
 > redistributing it without source. Only the GPL-2.0 kernel module and documentation live
 > here.
 
+安装 / 恢复步骤，以及一份给自动化 agent 用的执行清单（中文，含哈希校验闸门、六个已知坑、回滚与验收点）：
+[INSTALL-zh.md](INSTALL-zh.md)
+
 ---
 
 ## Symptoms
